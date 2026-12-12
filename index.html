@@ -1,58 +1,67 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Complimentary Home Value | El Dorado Home Group</title>
+<title>Free Home Value Report | El Dorado Home Group</title>
 <style>
 body{margin:0;background:#fff;color:#0C2C42;font:16px/1.45 -apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:520px;margin:0 auto;padding:18px}
-h1{font:700 27px/1.2 Georgia,serif;text-align:center;margin:10px 0 2px}
-p.es{font-style:italic;color:#A0522D;text-align:center;margin:0 0 14px}
-.logo{display:block;margin:0 auto;width:190px}.kw{display:block;margin:18px auto 0;width:170px}
-label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}
+main{max-width:520px;margin:0 auto;padding:14px 18px 30px}
+.lang{display:flex;justify-content:flex-end;gap:6px}
+.lang button{font:600 14px inherit;font-family:inherit;padding:8px 14px;border:2px solid #0C2C42;border-radius:20px;background:#fff;color:#0C2C42}
+.lang button.on{background:#0C2C42;color:#fff}
+.logo{display:block;margin:6px auto 0;width:160px}.by{text-align:center;margin:0;color:#C9973A;font-weight:700;font-size:10px;letter-spacing:1px}
+.kw{display:block;margin:3px auto 0;width:78px}
+h1{font:700 27px/1.2 Georgia,serif;text-align:center;margin:20px 0 6px}
+.sub{text-align:center;margin:0 0 8px}
+label{display:block;font-weight:600;margin:14px 0 4px;font-size:14px}
 input,select,textarea{width:100%;box-sizing:border-box;font:inherit;padding:11px;border:1px solid #c9b48a;border-radius:8px;background:#fff;color:#0C2C42}
 .row{display:flex;gap:10px}.row>div{flex:1}
-button{width:100%;margin-top:16px;padding:14px;font:700 17px inherit;border:0;border-radius:10px;background:#0C2C42;color:#fff}
-button.alt{background:#fff;color:#0C2C42;border:2px solid #0C2C42;margin-top:8px}
-small{display:block;color:#555;margin-top:12px;font-size:12px}
-.note{border:2px solid #C9973A;border-radius:10px;padding:12px;margin-top:14px;display:none}
+#send{width:100%;margin-top:20px;padding:15px;font-weight:700;font-size:18px;font-family:inherit;border:0;border-radius:10px;background:#0C2C42;color:#fff}
+#send:disabled{opacity:.5}
+small{display:block;color:#666;margin-top:12px;font-size:12px}
+.note{border:2px solid #C9973A;border-radius:10px;padding:14px;margin-top:14px;display:none;text-align:center}
+.foot{text-align:center;font-size:12px;color:#555;margin-top:26px}
 </style></head><body><main>
+<div class="lang"><button type="button" id="en" class="on">English</button><button type="button" id="es">Español</button></div>
 <img class="logo" src="eldorado-logo.png" alt="El Dorado Home Group">
-<p style="text-align:center;margin:0;color:#C9973A;font-weight:700;font-size:12px;letter-spacing:1px">POWERED BY</p>
-<img class="kw" style="margin-top:2px" src="kw-logo.png" alt="Keller Williams Realty Cary">
-<h1>What is your home worth?</h1>
-<p class="es">¿Cuánto vale su casa?</p>
-<p style="text-align:center">Tell us about your home and we will send you a complimentary home value report.<br><i>Cuéntenos de su casa y le enviamos un reporte de valor gratis.</i></p>
+<p class="by">POWERED BY</p>
+<img class="kw" src="kw-logo.png" alt="Keller Williams Realty Cary">
+<h1 data-es="¿Cuánto vale su casa?">What is your home worth?</h1>
+<p class="sub" data-es="Cuéntenos de su casa y le enviamos un reporte de valor gratis.">Tell us about your home and we will send you a free home value report.</p>
 <form id="f">
-<label>Home address / Dirección de la casa</label><input name="address" required autocomplete="street-address">
-<label>Your name / Su nombre</label><input name="name" required autocomplete="name">
-<label>Phone / Teléfono</label><input name="phone" type="tel" required autocomplete="tel">
-<label>Email / Correo</label><input name="email" type="email" required autocomplete="email">
-<div class="row"><div><label>Beds / Recámaras</label><input name="beds" inputmode="numeric"></div><div><label>Baths / Baños</label><input name="baths" inputmode="decimal"></div></div>
-<label>Updates or anything we should know / Mejoras o detalles</label><textarea name="notes" rows="3"></textarea>
-<label>Thinking of selling? / ¿Piensa vender?</label><select name="timeline"><option>Just curious / Solo curiosidad</option><option>0 to 3 months / 0 a 3 meses</option><option>3 to 6 months / 3 a 6 meses</option><option>6 to 12 months / 6 a 12 meses</option><option>Over a year / Más de un año</option></select>
-<label>Is your home currently listed with an agent? / ¿Está en venta con un agente?</label><select name="listed" id="listed"><option>No</option><option value="Yes">Yes / Sí</option></select>
-<div class="note" id="listedNote">Your listing agent is the best person to ask about your value. This offer is not meant to solicit homes already listed.<br><i>Su agente es la mejor persona para preguntarle. Esta oferta no es para casas que ya están en venta.</i></div>
-<div id="actions"><button id="send">Get my home value / Quiero mi reporte</button>
-<button type="button" class="alt" id="mail">Or send by email / O por correo</button></div>
+<label data-es="Dirección de la casa">Home address</label><input name="address" required autocomplete="street-address">
+<label data-es="Su nombre">Your name</label><input name="name" required autocomplete="name">
+<label data-es="Teléfono">Phone</label><input name="phone" type="tel" required autocomplete="tel">
+<label data-es="Correo electrónico">Email</label><input name="email" type="email" required autocomplete="email">
+<div class="row"><div><label data-es="Recámaras">Bedrooms</label><input name="beds" inputmode="numeric"></div><div><label data-es="Baños">Bathrooms</label><input name="baths" inputmode="decimal"></div></div>
+<label data-es="Mejoras u otros detalles">Updates or anything we should know</label><textarea name="notes" rows="3"></textarea>
+<label data-es="¿Piensa vender?">Thinking of selling?</label><select name="timeline">
+<option value="Just curious" data-es="Solo curiosidad">Just curious</option>
+<option value="0 to 3 months" data-es="0 a 3 meses">0 to 3 months</option>
+<option value="3 to 6 months" data-es="3 a 6 meses">3 to 6 months</option>
+<option value="6 to 12 months" data-es="6 a 12 meses">6 to 12 months</option>
+<option value="Over a year" data-es="Más de un año">Over a year</option></select>
+<label data-es="¿Su casa está en venta con un agente?">Is your home currently listed with an agent?</label><select name="listed" id="listed"><option value="No">No</option><option value="Yes" data-es="Sí">Yes</option></select>
+<div class="note" id="listedNote" data-es="Su agente es la mejor persona para preguntarle sobre el valor. Esta oferta no es para casas que ya están en venta.">Your listing agent is the best person to ask about your value. This offer is not meant to solicit homes already listed.</div>
+<button id="send" data-es="Enviar">Submit</button>
 <div class="note" id="done"></div>
-<small>By sending this, you agree that Francisco and Maria Rodriguez may contact you by phone, text or email about your home value. Consent is not required to buy or sell anything. Reply STOP to opt out. This is a market analysis, not an appraisal. Al enviar acepta que le contactemos sobre el valor de su casa. No es un avalúo.</small>
+<small id="legal" data-es="Al enviar, acepta que Francisco y Maria Rodriguez le contacten por teléfono, texto o correo sobre el valor de su casa. No es requisito para comprar o vender. Responda STOP para cancelar. Esto es un análisis de mercado, no un avalúo.">By submitting, you agree that Francisco and Maria Rodriguez may contact you by phone, text or email about your home value. Consent is not required to buy or sell anything. Reply STOP to opt out. This is a market analysis, not an appraisal.</small>
 </form>
-<p style="text-align:center">Francisco (Freddy) Rodriguez 919-426-7984<br>Maria Rodriguez 919-671-5108</p>
-<p style="text-align:center;font-size:12px">Equal Housing Opportunity</p>
+<p class="foot">Francisco (Freddy) &amp; Maria Rodriguez<br><span data-es="Igualdad de oportunidad en la vivienda">Equal Housing Opportunity</span></p>
 </main><script>
-var ENDPOINT=""; // Apps Script web app URL once the sheet backend exists; empty = send by text or email
-var f=document.getElementById('f'),src=new URLSearchParams(location.search).get('s')||'';
+var ENDPOINT="https://script.google.com/macros/s/AKfycbz7WYZ00aC8Qpz04x8bw2nz1k4v2l_S0_eE8rxm_KU8VIifTtO6e4WX4dbhmPsqwKkF/exec";
+var f=document.getElementById('f'),done=document.getElementById('done'),lang='en',src=new URLSearchParams(location.search).get('s')||'';
+function setLang(l){lang=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-es]').forEach(function(e){if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=l==='es'?e.dataset.es:e.dataset.en});
+ document.getElementById('en').className=l==='en'?'on':'';document.getElementById('es').className=l==='es'?'on':'';done.style.display='none'}
+document.getElementById('en').onclick=function(){setLang('en')};
+document.getElementById('es').onclick=function(){setLang('es')};
 document.getElementById('listed').onchange=function(){var y=this.value==='Yes';
- document.getElementById('listedNote').style.display=y?'block':'none';
- document.getElementById('actions').style.display=y?'none':'block';};
-function data(){var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.source=src;return d}
-function text(d){return "Home value request\nAddress: "+d.address+"\nName: "+d.name+"\nPhone: "+d.phone+"\nEmail: "+d.email+"\nBeds/Baths: "+d.beds+"/"+d.baths+"\nTimeline: "+d.timeline+"\nNotes: "+d.notes+(src?"\nFlyer: "+src:"")}
-function done(m){var n=document.getElementById('done');n.innerHTML=m;n.style.display='block';n.scrollIntoView()}
-var viaText=!ENDPOINT;
-if(viaText){document.getElementById('send').textContent='Text my request / Enviar por texto'}else{document.getElementById('mail').style.display='none'}
-f.onsubmit=function(e){e.preventDefault();var d=data();
- if(viaText){location.href="sms:+19194267984?&body="+encodeURIComponent(text(d));done("Your message is ready. Tap send in your messaging app.<br><i>Su mensaje está listo. Toque enviar.</i>");return}
- fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:JSON.stringify(d)}).then(function(){f.reset();done("Thank you! We will be in touch.<br><i>¡Gracias! Le contactaremos.</i>")}).catch(function(){done("That did not send. Please text 919-426-7984.")})};
-document.getElementById('mail').onclick=function(){if(!f.reportValidity())return;var d=data();
- location.href="mailto:fjrodriguez@kw.com?subject="+encodeURIComponent("Home value request: "+d.address)+"&body="+encodeURIComponent(text(d));
- done("Your email is ready. Tap send.<br><i>Su correo está listo. Toque enviar.</i>")};
+ document.getElementById('listedNote').style.display=y?'block':'none';document.getElementById('send').style.display=y?'none':'block'};
+function show(en,es){done.textContent=lang==='es'?es:en;done.style.display='block';done.scrollIntoView({block:'center'})}
+f.onsubmit=function(e){e.preventDefault();
+ var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.source=src;if(lang==='es')d.notes='[Prefers Spanish] '+d.notes;
+ var b=document.getElementById('send');b.disabled=true;
+ fetch(ENDPOINT,{method:'POST',body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
+  if(!r.ok)throw 0;f.reset();b.style.display='none';document.getElementById('legal').style.display='none';
+  show('Thank you! We received your request and will be in touch soon.','¡Gracias! Recibimos su solicitud y le contactaremos pronto.')
+ }).catch(function(){b.disabled=false;show('That did not go through. Please try again.','No se pudo enviar. Inténtelo otra vez.')})};
 </script></body></html>
