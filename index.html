@@ -14,9 +14,9 @@ h1{font:700 27px/1.2 Georgia,serif;text-align:center;margin:20px 0 6px}
 label{display:block;font-weight:600;margin:14px 0 4px;font-size:14px}
 input,select,textarea{width:100%;box-sizing:border-box;font:inherit;padding:11px;border:1px solid #c9b48a;border-radius:8px;background:#fff;color:#0C2C42}
 .row{display:flex;gap:10px}.row>div{flex:1}
-#send{width:100%;margin-top:20px;padding:15px;font-weight:700;font-size:18px;font-family:inherit;border:0;border-radius:10px;background:#0C2C42;color:#fff}
+#send{width:100%;margin-top:12px;padding:15px;font-weight:700;font-size:18px;font-family:inherit;border:0;border-radius:10px;background:#0C2C42;color:#fff}
 #send:disabled{opacity:.5}
-small{display:block;color:#666;margin-top:12px;font-size:12px}
+small{display:block;color:#444;margin-top:18px;font-size:13px;line-height:1.5}
 .note{border:2px solid #C9973A;border-radius:10px;padding:14px;margin-top:14px;display:none;text-align:center}
 .foot{text-align:center;font-size:12px;color:#555;margin-top:26px}
 </style></head><body><main>
@@ -41,9 +41,10 @@ small{display:block;color:#666;margin-top:12px;font-size:12px}
 <option value="Over a year" data-es="Más de un año">Over a year</option></select>
 <label data-es="¿Su casa está en venta con un agente?">Is your home currently listed with an agent?</label><select name="listed" id="listed"><option value="No">No</option><option value="Yes" data-es="Sí">Yes</option></select>
 <div class="note" id="listedNote" data-es="Su agente es la mejor persona para preguntarle sobre el valor. Esta oferta no es para casas que ya están en venta.">Your listing agent is the best person to ask about your value. This offer is not meant to solicit homes already listed.</div>
+<small id="legal" data-es="Al presionar Enviar, usted acepta que Francisco y Maria Rodriguez de Keller Williams Realty Cary le contacten al teléfono y correo que proporcionó, aun si su número está en una lista federal, estatal o interna de No Llamar, y que le envíen llamadas y mensajes de texto usando un sistema automatizado para seleccionar o marcar números, o mensajes pregrabados o de voz artificial, relacionados con productos o servicios de bienes raíces. Su consentimiento no es requisito para comprar productos o servicios. Responda STOP en cualquier momento para cancelar. Esto es un análisis de mercado, no un avalúo.">By tapping Submit, you agree that Francisco and Maria Rodriguez of Keller Williams Realty Cary may contact you at the phone number and email address you provided, even if your number is on a federal, state, or internal Do Not Call list, and may send calls and texts to you using an automated system for selection or dialing of numbers or pre-recorded or artificial voice messages that relate to real estate products or services. Your consent is not required to purchase products or services. Reply STOP at any time to opt out. This is a market analysis, not an appraisal.</small>
 <button id="send" data-es="Enviar">Submit</button>
 <div class="note" id="done"></div>
-<small id="legal" data-es="Al enviar, acepta que Francisco y Maria Rodriguez le contacten por teléfono, texto o correo sobre el valor de su casa. No es requisito para comprar o vender. Responda STOP para cancelar. Esto es un análisis de mercado, no un avalúo.">By submitting, you agree that Francisco and Maria Rodriguez may contact you by phone, text or email about your home value. Consent is not required to buy or sell anything. Reply STOP to opt out. This is a market analysis, not an appraisal.</small>
+
 </form>
 <p class="foot">Francisco (Freddy) &amp; Maria Rodriguez<br><span data-es="Igualdad de oportunidad en la vivienda">Equal Housing Opportunity</span></p>
 </main><script>
@@ -55,7 +56,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;
 document.getElementById('en').onclick=function(){setLang('en')};
 document.getElementById('es').onclick=function(){setLang('es')};
 document.getElementById('listed').onchange=function(){var y=this.value==='Yes';
- document.getElementById('listedNote').style.display=y?'block':'none';document.getElementById('send').style.display=y?'none':'block'};
+ document.getElementById('listedNote').style.display=y?'block':'none';document.getElementById('send').style.display=y?'none':'block';document.getElementById('legal').style.display=y?'none':'block'};
 function show(en,es){done.textContent=lang==='es'?es:en;done.style.display='block';done.scrollIntoView({block:'center'})}
 f.onsubmit=function(e){e.preventDefault();
  var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.source=src;if(lang==='es')d.notes='[Prefers Spanish] '+d.notes;
